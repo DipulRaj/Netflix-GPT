@@ -7,12 +7,11 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth } from "../utils/firebase";
-import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
+import { BG_URL } from "../utils/constant";
 
 const Login = () => {
-  const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isSignInForm, setIsSignInForm] = useState(true);
 
@@ -57,7 +56,6 @@ const Login = () => {
                   photoURL: photoURL,
                 }),
               );
-              navigate("/browse");
             })
             .catch((error) => {
               setErrorMessage(error.message);
@@ -67,7 +65,6 @@ const Login = () => {
           const errorCode = error.code;
           const errorMessage = error.message;
           setErrorMessage(errorCode + " - " + errorMessage);
-          // ..
         });
     } else {
       //sign In code
@@ -78,10 +75,7 @@ const Login = () => {
       )
         .then((userCredential) => {
           // Signed in
-          const user = userCredential.user;
-          console.log(user);
-          navigate("/browse");
-          // ...
+          // const user = userCredential.user;
         })
         .catch((error) => {
           const errorCode = error.code;
@@ -96,7 +90,10 @@ const Login = () => {
   };
 
   return (
-    <div className="flex flex-col bg-[url('https://assets.nflxext.com/ffe/siteui/vlv3/2f42605e-e786-4a06-8612-ebc67c55ba6c/web/IN-en-20260629-TRIFECTA-perspective_76b17e8c-cff9-4c65-9938-08ca5029be6b_large.jpg')] bg-cover bg-center h-screen w-full">
+    <div
+      className="flex flex-col bg-cover bg-center h-screen w-full"
+      style={{ backgroundImage: `url(${BG_URL})` }}
+    >
       <Header />
 
       <div className="flex-grow flex items-center justify-center">
