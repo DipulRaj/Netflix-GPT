@@ -12,3 +12,5 @@ export const API_OPTIONS = {
       "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzZDM3ZDg3ZjRkMmZhMzc5YmQyMjNhZGU4ZjU2YTI5MiIsIm5iZiI6MTc4MzMyNDE4NC42NzEsInN1YiI6IjZhNGI1ZTE4OTI4MjJhODgyYmQzMmE5NCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.b-POIxEd7sUQrLpSkywqDn4XApEOKfrqMv5D5XNTa7c",
   },
 };
+
+export const IMG_CDN_URL = "https://image.tmdb.org/t/p/original/";
