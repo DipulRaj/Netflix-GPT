@@ -1,8 +1,6 @@
 import MovieCard from "./MovieCard";
 
 const MovieList = ({title, movies}) => {
-  console.log("From MovieList");
-  console.log(movies);
   return (
   movies && (
       <div>

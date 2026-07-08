@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { addUser, removeUser } from "../utils/userSlice";
 import { LOGO } from "../utils/constant";
+import { toggleGptSearchView } from "../utils/gptSlice";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -40,6 +41,10 @@ const Header = () => {
     return () => unsubscribe();
   }, []);
 
+  const handleGPTSearchClick = ()=>{
+    dispatch(toggleGptSearchView());
+  }
+
   return (
     <div>
       <div className="bg-gradient-to-b from-black px-8 py-2 w-full flex justify-between">
@@ -47,6 +52,7 @@ const Header = () => {
 
         {user && (
           <div className="flex items-center">
+            <button className="py-2 px-4 rounded-lg bg-purple-800 text-white mr-5 hover:bg-opacity-80" onClick={handleGPTSearchClick}>GPT Search</button>
             <img
               src={user.photoURL}
               alt="user-image"

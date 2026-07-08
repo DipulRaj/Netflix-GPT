@@ -3,8 +3,6 @@ import MovieList from "./MovieList";
 
 const SecondryContainer = () => {
   const movies = useSelector((store) => store?.movies);
-  console.log("From Secondry");
-  console.log(movies);
   return (
     <div className="p-3 bg-black">
       <div className="-mt-48 relative z-20">
