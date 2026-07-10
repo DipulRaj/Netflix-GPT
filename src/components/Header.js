@@ -11,6 +11,7 @@ const Header = () => {
   const navigate = useNavigate();
   const user = useSelector((store) => store.user);
   const dispatch = useDispatch();
+  const gptSearch = useSelector((store) => store.gpt.showGptSearch);
 
   const handleSignOut = () => {
     signOut(auth)
@@ -41,22 +42,27 @@ const Header = () => {
     return () => unsubscribe();
   }, []);
 
-  const handleGPTSearchClick = ()=>{
+  const handleGPTSearchClick = () => {
     dispatch(toggleGptSearchView());
-  }
+  };
 
   return (
     <div>
-      <div className="bg-gradient-to-b from-black px-8 py-2 w-full flex justify-between">
-        <img className="w-48" src={LOGO} alt="Netflix-logo" />
+      <div className="h-20 bg-gradient-to-b from-black px-8 py-2 w-full flex justify-between md:h-auto">
+        <img className="w-28 md:w-48" src={LOGO} alt="Netflix-logo" />
 
         {user && (
           <div className="flex items-center">
-            <button className="py-2 px-4 rounded-lg bg-purple-800 text-white mr-5 hover:bg-opacity-80" onClick={handleGPTSearchClick}>GPT Search</button>
+            <button
+              className="py-1 px-2 rounded-lg bg-purple-800 text-white mr-5 hover:bg-opacity-80 md:py-2 md:px-4"
+              onClick={handleGPTSearchClick}
+            >
+              {gptSearch ? "Home Page" : "GPT Search"}
+            </button>
             <img
               src={user.photoURL}
               alt="user-image"
-              className="w-10 h-10 pr-2"
+              className="hidden w-10 h-10 pr-2 sm:block"
             />
             <button className="text-white font-bold" onClick={handleSignOut}>
               Log Out

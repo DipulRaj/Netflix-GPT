@@ -99,7 +99,7 @@ const Login = () => {
       <div className="flex-grow flex items-center justify-center">
         <form
           onSubmit={(e) => e.preventDefault()}
-          className="flex flex-col bg-black bg-opacity-70 p-10 rounded-lg w-96 text-white"
+          className="flex flex-col bg-black bg-opacity-70 p-10 rounded-lg text-white w-full h-auto md:w-96"
         >
           <h1 className="m-3 font-bold text-3xl">
             {isSignInForm ? "Sign In" : "Sign Up"}

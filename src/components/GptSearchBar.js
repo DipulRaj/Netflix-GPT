@@ -1,23 +1,55 @@
 import { useRef } from "react";
 import geminiAI from "../utils/gemini";
+import { API_OPTIONS } from "../utils/constant";
+import { useDispatch } from "react-redux";
+import { addGeminiMovieResult } from "../utils/gptSlice";
 
 const GptSearchBar = () => {
+  const dispatch = useDispatch();
   const searchText = useRef(null);
+
+  const searchMovieTMDB = async (movie) => {
+    const data = await fetch(
+      "https://api.themoviedb.org/3/search/movie?query=" +
+        movie +
+        "&include_adult=false&language=en-US&page=1",
+      API_OPTIONS,
+    );
+    const json = await data.json();
+    return json.results;
+  };
 
   const handleGPTSearchClick = async () => {
     const userGenre = searchText.current.value;
 
     const prompt = `You are a strict cinema-only filter. Analyze the user's input: "${userGenre}". 
-                    If the input is related to movies, cinema, or film genres, return exactly 5 movie names matching that request, separated strictly by commas, with no introductory text, bullets, or explanations.
-                    If the input is NOT related to movies or cinema (e.g., asking about coding, food, general questions, or non-movie topics), reply with exactly one word: "Invalid".`;
+                  If the input is related to movies, cinema, or film genres, return exactly 5 movie names matching that request, separated strictly by commas, with no introductory text, bullets, or explanations.
+                  If the input is NOT related to movies or cinema (e.g., asking about coding, food, general questions, or non-movie topics), reply with exactly one word: "Invalid".`;
 
     try {
       const model = geminiAI.getGenerativeModel({
-        model: "gemini-3.5-flash",
+        model: "gemini-3.1-flash-lite",
       });
 
-      const geminiResult = await model.generateContent(prompt);
-      console.log(geminiResult.response.text());
+      const geminiResult = await model?.generateContent(prompt);
+      const responseText = geminiResult?.response?.text()?.trim();
+
+      if (!responseText || responseText.toLowerCase() === "invalid") {
+        return;
+      }
+
+      const geminiMovies = responseText.split(",").map((movie) => movie.trim());
+
+      const promiseArray = geminiMovies.map((movie) => searchMovieTMDB(movie));
+
+      const tmdbResult = await Promise.all(promiseArray);
+
+      dispatch(
+        addGeminiMovieResult({
+          movieName: geminiMovies,
+          movieResults: tmdbResult,
+        }),
+      );
     } catch (error) {
       console.error("Gemini Error:", error);
     }

@@ -9,7 +9,7 @@ export const API_OPTIONS = {
   headers: {
     accept: "application/json",
     Authorization:
-      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzZDM3ZDg3ZjRkMmZhMzc5YmQyMjNhZGU4ZjU2YTI5MiIsIm5iZiI6MTc4MzMyNDE4NC42NzEsInN1YiI6IjZhNGI1ZTE4OTI4MjJhODgyYmQzMmE5NCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.b-POIxEd7sUQrLpSkywqDn4XApEOKfrqMv5D5XNTa7c",
+      "Bearer " + process.env.REACT_APP_TMDB_API,
   },
 };
 
